@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetEase 美国站全链路运营体系看板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-fg: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #7c3aed;
+      --chart-4: #64748b;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e293b;
+      --secondary-fg: #93c5fd;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #3b82f6;
+      --chart-2: #22d3ee;
+      --chart-3: #a78bfa;
+      --chart-4: #94a3b8;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .surface-card { background-color: var(--card); border: 1px solid var(--border); }
+    .surface-bg { background-color: var(--bg); border: 1px solid var(--border); }
+    .text-muted { color: var(--muted); }
+    .tab-btn {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .subtab-btn { border: 1px solid var(--border); color: var(--fg); }
+    .subtab-btn.active {
+      background-color: var(--secondary);
+      color: var(--secondary-fg);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .check-item input:checked + span { text-decoration: line-through; opacity: 0.55; }
+    input[type="number"], input[type="text"] {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="surface-card rounded-2xl p-5 space-y-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md" style="background:var(--primary);color:var(--primary-fg);">Amazon US</span>
+            <span class="px-2.5 py-0.5 text-xs font-medium rounded-md surface-bg text-muted">1–5人小团队 · 利润导向 SOP</span>
+            <span class="px-2.5 py-0.5 text-xs font-medium rounded-md surface-bg text-muted">公开脱敏工具版</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold mt-2 tracking-tight">PetEase 美国站全链路运营体系看板</h1>
+          <p class="text-xs text-muted mt-1">
+            涵盖 ABC 产品分层策略 · 日/周/月可勾选 SOP · PPC 盈亏与限幅调价器 · FBA 补货测算器 · 8大异常预案
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="toggleTheme()" class="px-3 py-1.5 text-xs font-medium rounded-lg surface-bg hover:opacity-80 cursor-pointer" id="theme-btn">深色模式</button>
+          <button onclick="copyText('跑今日美国站日报')" class="px-3 py-1.5 text-xs font-medium rounded-lg surface-bg hover:opacity-80 cursor-pointer">复制日报口令</button>
+          <button onclick="copyText('跑本周美国站周报和广告优化预览')" class="px-3 py-1.5 text-xs font-medium rounded-lg hover:opacity-90 cursor-pointer" style="background:var(--primary);color:var(--primary-fg);">复制周报口令</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip (Target Benchmarks) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-3" style="border-top: 1px solid var(--border);">
+        <div class="p-3 rounded-xl surface-bg">
+          <div class="text-xs text-muted">S级现金牛 TACoS 红线</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums mt-1" style="color:var(--success);">≤ 12%</div>
+          <div class="text-xs text-muted mt-0.5">防断货 · 保首页 · 降退货</div>
+        </div>
+        <div class="p-3 rounded-xl surface-bg">
+          <div class="text-xs text-muted">A级新品推广 ACoS 目标</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums mt-1" style="color:var(--primary);">35–45%</div>
+          <div class="text-xs text-muted mt-0.5">成熟期压回 25–32%</div>
+        </div>
+        <div class="p-3 rounded-xl surface-bg">
+          <div class="text-xs text-muted">广告调价安全限幅</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums mt-1">±10–20%</div>
+          <div class="text-xs text-muted mt-0.5">看 7–14 天数据 · 禁看单日</div>
+        </div>
+        <div class="p-3 rounded-xl surface-bg">
+          <div class="text-xs text-muted">FBA 库存红/黄警戒线</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums mt-1" style="color:var(--warning);">30 / 45 天</div>
+          <div class="text-xs text-muted mt-0.5">海运安全线 ≥ 60–90 天</div>
+        </div>
+        <div class="p-3 rounded-xl surface-bg col-span-2 sm:col-span-1">
+          <div class="text-xs text-muted">单品退货率红线</div>
+          <div class="text-lg sm:text-xl font-bold font-mono tabular-nums mt-1" style="color:var(--error);">≤ 10%</div>
+          <div class="text-xs text-muted mt-0.5">超线先治退货再加广告</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+      <button class="tab-btn active px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="overview">1. ABC 分层与铁律</button>
+      <button class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="sop">2. 日/周/月 SOP 清单</button>
+      <button class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="ppc">3. PPC 架构与调价器</button>
+      <button class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="inventory">4. FBA 补货测算器</button>
+      <button class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="playbook">5. 8大异常预案</button>
+      <button class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap cursor-pointer" data-tab="week1">6. 第1周落地看板</button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg text-xs font-medium shadow-lg" style="background:var(--primary);color:var(--primary-fg);"></div>
+
+    <!-- ==================== TAB 1: OVERVIEW & ABC ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">店铺产品线结构（ABC 梯队模型）</h2>
+            <span class="text-xs text-muted">营收结构示意</span>
+          </div>
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">S级 · 2-in-1 便携猫围栏（主力现金牛）</span>
+                <span class="font-mono font-semibold">核心支柱 ~85%+</span>
+              </div>
+              <div class="w-full h-3 rounded-full surface-bg overflow-hidden">
+                <div class="h-full rounded-full" style="width: 88%; background: var(--chart-1);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">A级 · 3合1 户外猫塔 / Catio（成长增量）</span>
+                <span class="font-mono">高客单第二曲线</span>
+              </div>
+              <div class="w-full h-3 rounded-full surface-bg overflow-hidden">
+                <div class="h-full rounded-full" style="width: 14%; background: var(--chart-2);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">A级 · 47.2" 柱形收纳双仓车载赛笼（高毛利新品）</span>
+                <span class="font-mono">高毛利重点突破</span>
+              </div>
+              <div class="w-full h-3 rounded-full surface-bg overflow-hidden">
+                <div class="h-full rounded-full" style="width: 10%; background: var(--chart-3);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-medium">B/C级 · Pop-Up 笼 / 隧道 / 吊床（尾货观察线）</span>
+                <span class="font-mono">严控广告不亏损</span>
+              </div>
+              <div class="w-full h-3 rounded-full surface-bg overflow-hidden">
+                <div class="h-full rounded-full" style="width: 6%; background: var(--chart-4);"></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-muted pt-2" style="border-top: 1px solid var(--border);">
+            核心原则：<strong>80% 的精力保 S 级现金牛不断货、稳 TACoS</strong>；用 S 级利润稳步孵化 A 级高客单新品，B/C 级严禁亏钱烧广告。
+          </p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold">1–5 人小团队四大职能时间切分</h2>
+          <div class="grid grid-cols-2 gap-3 pt-1 text-xs">
+            <div class="p-3 rounded-xl surface-bg">
+              <div class="font-semibold" style="color:var(--primary);">运营主理 (30%)</div>
+              <p class="text-muted mt-1 leading-relaxed">盯 S/A 级流量与 CVR、价格/Coupon 节奏、Listing 与 A+ 迭代、管理实验 A/B 测试。</p>
+            </div>
+            <div class="p-3 rounded-xl surface-bg">
+              <div class="font-semibold" style="color:var(--chart-2);">广告操盘 (30%)</div>
+              <p class="text-muted mt-1 leading-relaxed">每日巡检、周二/五止血否词、周一收割调价，结合 tool4seller MCP 生成变更预览。</p>
+            </div>
+            <div class="p-3 rounded-xl surface-bg">
+              <div class="font-semibold" style="color:var(--warning);">库存供应链 (20%)</div>
+              <p class="text-muted mt-1 leading-relaxed">盯 FBA 可售天数、补货点触发、海运/空运衔接、180天库龄清理与丢损索赔。</p>
+            </div>
+            <div class="p-3 rounded-xl surface-bg">
+              <div class="font-semibold" style="color:var(--success);">客服与 VOC (20%)</div>
+              <p class="text-muted mt-1 leading-relaxed">24h 内回复买家消息、每周归类 1–3 星差评与退货原因，反向驱动产品/文案改良。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABC Filter & Table -->
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">ABC 产品分层打法与 KPI 红线</h2>
+          <div class="flex items-center gap-1.5 text-xs">
+            <button onclick="filterABC('ALL', this)" class="abc-filter subtab-btn active px-2.5 py-1 rounded-md cursor-pointer">全部</button>
+            <button onclick="filterABC('S', this)" class="abc-filter subtab-btn px-2.5 py-1 rounded-md cursor-pointer">S级现金牛</button>
+            <button onclick="filterABC('A', this)" class="abc-filter subtab-btn px-2.5 py-1 rounded-md cursor-pointer">A级增长极</button>
+            <button onclick="filterABC('BC', this)" class="abc-filter subtab-btn px-2.5 py-1 rounded-md cursor-pointer">B/C级观察</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="text-muted" style="border-bottom: 1px solid var(--border);">
+                <th class="py-2.5 pr-3 font-medium">层级</th>
+                <th class="py-2.5 px-3 font-medium">产品线</th>
+                <th class="py-2.5 px-3 font-medium">广告架构定位</th>
+                <th class="py-2.5 pl-3 font-medium">核心运营动作与红线</th>
+              </tr>
+            </thead>
+            <tbody id="abc-tbody">
+              <tr data-tier="S" style="border-bottom: 1px solid var(--border);">
+                <td class="py-3 pr-3"><span class="px-2 py-0.5 text-xs font-bold rounded" style="background:var(--success);color:#fff;">S 级</span></td>
+                <td class="py-3 px-3 font-semibold">2-in-1 便携猫围栏</td>
+                <td class="py-3 px-3 text-xs">SP 70% + SBV 20% + SD 10%</td>
+                <td class="py-3 pl-3 text-xs leading-relaxed">绝对核心：防断货（安全库 ≥60–90天）、死守 TACoS ≤12%、专项压降退货率至 &lt;6%。</td>
+              </tr>
+              <tr data-tier="A" style="border-bottom: 1px solid var(--border);">
+                <td class="py-3 pr-3"><span class="px-2 py-0.5 text-xs font-bold rounded" style="background:var(--primary);color:#fff;">A 级</span></td>
+                <td class="py-3 px-3 font-semibold">3合1 户外猫塔 / Catio</td>
+                <td class="py-3 px-3 text-xs">先治退货 → 精准词扩量</td>
+                <td class="py-3 pl-3 text-xs leading-relaxed">先深挖高退货变体差评与退货原因，压至 &lt;10% 后再逐步加码 SP 精准与视频广告。</td>
+              </tr>
+              <tr data-tier="A" style="border-bottom: 1px solid var(--border);">
+                <td class="py-3 pr-3"><span class="px-2 py-0.5 text-xs font-bold rounded" style="background:var(--primary);color:#fff;">A 级</span></td>
+                <td class="py-3 px-3 font-semibold">47.2" 双仓车载赛笼（升级柱形收纳 + 铁架）</td>
+                <td class="py-3 px-3 text-xs">4 组 SP 起步 + 16 前置否定词</td>
+                <td class="py-3 pl-3 text-xs leading-relaxed">聚焦已优化/自然出单好的颜色；配合 10–15% Coupon 破冰；5–10评后上 SBV 柱形收纳视频。</td>
+              </tr>
+              <tr data-tier="BC">
+                <td class="py-3 pr-3"><span class="px-2 py-0.5 text-xs font-bold rounded surface-bg text-muted">B/C 级</span></td>
+                <td class="py-3 px-3 font-semibold">Pop-Up 笼 / 吊床 / 猫隧道</td>
+                <td class="py-3 px-3 text-xs">仅留低价捡漏 / 已出单精准词</td>
+                <td class="py-3 pl-3 text-xs leading-relaxed">预算占比 ≤5%，严禁亏钱烧广告；修复拼写错词，高退货低毛利款评估提价或清仓。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 6 Iron Rules -->
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-semibold">六条不可违背的运营铁律</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">1. 看趋势，不看单点</div><div class="text-muted">日数据对比上周同日；广告调价至少看 7–14 天，严禁因昨天没单大砍出价。</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">2. 小步限幅调整</div><div class="text-muted">出价、预算、售价单次调整锁死 ±10%–20%，改完观察 5–7 天再评估。</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">3. 改动必留痕</div><div class="text-muted">所有改图、改价、调词记录日期与理由，方便异常回溯。</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">4. 先拆再判断</div><div class="text-muted">销售额 = 会话数 × 转化率 × 客单价，先定性流量还是转化问题再动手。</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">5. 利润导向</div><div class="text-muted">一切广告与促销必须锚定单品盈亏平衡 ACoS 与目标净利率。</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="font-semibold mb-1">6. 合规与写操作门禁</div><div class="text-muted">严禁刷单/索好评；MCP 修改广告必须严格走「预览确认 → 执行」门禁。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SOP CHECKLIST ==================== -->
+    <section id="tab-sop" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button onclick="switchSop('daily', this)" class="sop-sub subtab-btn active px-3 py-1.5 text-xs rounded-lg cursor-pointer">每日巡检 (15min)</button>
+            <button onclick="switchSop('weekly', this)" class="sop-sub subtab-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">每周深优 (周一)</button>
+            <button onclick="switchSop('monthly', this)" class="sop-sub subtab-btn px-3 py-1.5 text-xs rounded-lg cursor-pointer">每月审计 (1-5日)</button>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span id="sop-progress-text" class="font-mono text-muted">0 / 0 已完成</span>
+            <button onclick="resetCurrentSop()" class="px-2.5 py-1 rounded-md surface-bg hover:opacity-80 cursor-pointer">重置勾选</button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 rounded-full surface-bg overflow-hidden">
+          <div id="sop-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--primary);"></div>
+        </div>
+        <div id="sop-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PPC ARCHITECTURE & CALCULATOR ==================== -->
+    <section id="tab-ppc" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">盈亏平衡 ACoS & 安全限幅调价计算器</h2>
+            <p class="text-xs text-muted">填入任意单品参数，自动计算盈亏平衡 ACoS、目标 ACoS 与 ±20% 安全新出价</p>
+          </div>
+          <button onclick="loadPreset()" class="px-2.5 py-1 text-xs rounded-md surface-bg hover:opacity-80 cursor-pointer">恢复示例参数</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+          <label class="space-y-1"><span class="text-muted block">售价 ($)</span><input id="c-price" type="number" step="0.01" value="139.99" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">采购+头程 ($)</span><input id="c-cogs" type="number" step="0.01" value="42.00" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">FBA 配送费 ($)</span><input id="c-fba" type="number" step="0.01" value="21.50" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">目标净利率 (%)</span><input id="c-margin" type="number" step="1" value="15" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">当前 CPC ($)</span><input id="c-cpc" type="number" step="0.01" value="1.10" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">实际 ACoS (%)</span><input id="c-acos" type="number" step="1" value="48" oninput="calcPPC()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-3" style="border-top: 1px solid var(--border);">
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">广告前单件毛利</div><div id="r-profit" class="text-lg font-bold font-mono tabular-nums mt-0.5">$55.49</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">盈亏平衡 ACoS</div><div id="r-be-acos" class="text-lg font-bold font-mono tabular-nums mt-0.5" style="color:var(--success);">39.6%</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">建议目标 ACoS</div><div id="r-target-acos" class="text-lg font-bold font-mono tabular-nums mt-0.5" style="color:var(--primary);">24.6%</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">安全限幅新出价 (±20%)</div><div id="r-new-bid" class="text-lg font-bold font-mono tabular-nums mt-0.5">$0.88</div><div id="r-raw-bid" class="text-xs text-muted mt-0.5">理论值 $0.56</div></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 surface-card rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold">新品 / A级品 4 组标准 SP 起步架构（统一命名规范）</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3.5 rounded-xl surface-bg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><div class="font-semibold font-mono">[SKU]-SP-Exact-Core</div><div class="text-muted mt-0.5">手动精准 · 5–8个高意图核心词（double compartment / litter box / 2 cats / road trip）</div></div>
+              <span class="px-2.5 py-1 rounded-md font-mono font-semibold shrink-0 self-start" style="background:var(--primary);color:#fff;">预算 45%</span>
+            </div>
+            <div class="p-3.5 rounded-xl surface-bg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><div class="font-semibold font-mono">[SKU]-SP-Phrase-Expand</div><div class="text-muted mt-0.5">手动词组 · 3–5个精准词根拓长尾（第 1 天即挂载前置否定词组）</div></div>
+              <span class="px-2.5 py-1 rounded-md surface-card font-mono font-semibold shrink-0 self-start">预算 20%</span>
+            </div>
+            <div class="p-3.5 rounded-xl surface-bg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><div class="font-semibold font-mono">[SKU]-SP-PT-Competitor</div><div class="text-muted mt-0.5">商品定向 · 10–15个高价/低分/扁平折叠旧款竞品 ASIN，主打柱形收纳差异化</div></div>
+              <span class="px-2.5 py-1 rounded-md surface-card font-mono font-semibold shrink-0 self-start">预算 20%</span>
+            </div>
+            <div class="p-3.5 rounded-xl surface-bg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><div class="font-semibold font-mono">[SKU]-SP-Auto-Research</div><div class="text-muted mt-0.5">自动广告 · 仅开 Close Match + Substitutes，低竞价（建议价 70–80%）测词捡漏</div></div>
+              <span class="px-2.5 py-1 rounded-md surface-card font-mono font-semibold shrink-0 self-start">预算 15%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">双仓赛笼 16 个前置否定词组</h2>
+              <button onclick="copyNegatives()" class="px-2.5 py-1 text-xs rounded-md cursor-pointer" style="background:var(--primary);color:#fff;">一键复制</button>
+            </div>
+            <p class="text-xs text-muted">开跑自动组与词组广告前立即挂载，堵死航空包/狗笼/推车/水壶等无效点击：</p>
+            <div id="neg-tags" class="flex flex-wrap gap-1.5 text-xs font-mono"></div>
+          </div>
+          <div class="pt-3 text-xs text-muted" style="border-top: 1px solid var(--border);">
+            达 5–10 评后叠加：<strong>SBV 柱形收纳 20s 视频广告</strong> + <strong>SD 30天浏览再营销</strong>。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: FBA INVENTORY CALCULATOR ==================== -->
+    <section id="tab-inventory" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="text-sm font-semibold">FBA 安全库存与补货量测算器</h2>
+          <p class="text-xs text-muted">输入当前可售、在途与日均销量，实时计算可售天数、预警等级、补货点及建议下单量</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="loadInvPreset(35, 4, 1.5, 45, 20, 30)" class="px-2.5 py-1 rounded-md surface-bg cursor-pointer">示例：A级赛笼起量期 (1.5单/天)</button>
+          <button onclick="loadInvPreset(450, 300, 12, 45, 20, 45)" class="px-2.5 py-1 rounded-md surface-bg cursor-pointer">示例：S级猫围栏单色 (12单/天)</button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+          <label class="space-y-1"><span class="text-muted block">FBA 可售库存</span><input id="i-avail" type="number" value="35" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">在途库存</span><input id="i-inb" type="number" value="4" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">日均销量 (件/天)</span><input id="i-daily" type="number" step="0.1" value="1.5" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">补货周期 (天)</span><input id="i-lead" type="number" value="45" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">安全缓冲 (天)</span><input id="i-safe" type="number" value="20" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+          <label class="space-y-1"><span class="text-muted block">备货覆盖 (天)</span><input id="i-cov" type="number" value="30" oninput="calcInv()" class="w-full px-2.5 py-1.5 rounded-lg font-mono" /></label>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-3" style="border-top: 1px solid var(--border);">
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">预计可售天数 (含在途)</div><div id="ir-days" class="text-lg font-bold font-mono tabular-nums mt-0.5">26.0 天</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">库存预警状态</div><div id="ir-status" class="text-sm font-bold mt-1.5">红警 (&lt;30天) 立即补货</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">触发补货点 (件)</div><div id="ir-rop" class="text-lg font-bold font-mono tabular-nums mt-0.5">98 件</div></div>
+          <div class="p-3.5 rounded-xl surface-bg"><div class="text-xs text-muted">建议本次下单补货量</div><div id="ir-qty" class="text-lg font-bold font-mono tabular-nums mt-0.5" style="color:var(--primary);">104 件</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 8 PLAYBOOKS ==================== -->
+    <section id="tab-playbook" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="playbook-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 6: WEEK 1 ACTION BOARD ==================== -->
+    <section id="tab-week1" class="tab-panel hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold">第 1 周优先落地 5 项动作</h2>
+            <p class="text-xs text-muted mt-0.5">勾选进度自动保存在本地浏览器</p>
+          </div>
+          <span id="w1-count" class="text-xs font-mono text-muted">0 / 5</span>
+        </div>
+        <div id="week1-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const NEGATIVES = [
+      'backpack', 'stroller', 'hard side', 'cardboard', 'dog', 'harness',
+      'vikings', 'airline', 'under seat', 'wheeled', 'water bottle',
+      'litter box mat', 'cat cage', 'cat hammock', 'playpen', 'enclosure'
+    ];
+
+    const SOP_DATA = {
+      daily: [
+        { role: '运营', text: '查账户健康分（AHR ≥ 200）、ODR < 1%、绩效通知与购物车赢得率（≥ 95%）。' },
+        { role: '运营', text: '执行「跑今日美国站日报」：对比昨日 vs 上周同日，波动超 ±20% 标为异常。' },
+        { role: '运营', text: '抽查 S 级猫围栏与 A 级赛笼 Listing：有无跟卖、抑制、主图/标题被篡改。' },
+        { role: '广告', text: '巡检昨日广告花费与预算耗尽活动：达标且撞预算记入加预算待办；严禁看单日数据大砍价。' },
+        { role: '库存', text: '检查 FBA 可售天数（<45天黄警 / <30天红警）与搁置库存，当天处理异常货件。' },
+        { role: '客服', text: '24 小时内回复所有买家消息，将新增 1–3 星差评与退货原因录入 VOC 台账。' }
+      ],
+      weekly: [
+        { role: '运营', text: '每周一下午执行「跑本周美国站周报和广告优化预览」，汇总 WoW 销售额、TACoS 与周净利。' },
+        { role: '广告', text: '【收割】近 14 天出单 ≥ 2 单且 ACoS 达标的搜索词 → 移入手动精准组，并在来源组加否定精准。' },
+        { role: '广告', text: '【止血否词】（周二 & 周五）点击 ≥ 10–15 次且 0 单、或明显无关词 → 批量否定精准/词组。' },
+        { role: '广告', text: '【限幅调价】按公式「当前CPC × 目标ACoS ÷ 实际ACoS」调价，单次严格限幅 ±10–20%。' },
+        { role: '广告', text: '检查 Top of Search 广告位报告：顶部 CVR 高且 ACoS 达标则加 15%–25% 溢价。' },
+        { role: '库存', text: '按近 7/30 天日均销量更新补货点，核对主力 S/A 级产品安全库存。' },
+        { role: '运营', text: '归类本周 VOC 差评与高退货 ASIN，推进「管理实验」主图/标题单变量 A/B 测试。' }
+      ],
+      monthly: [
+        { role: '财务', text: '基于日期范围报告核算月度 P&L（含佣金/FBA/仓储/广告/退款/头程），标出净利率 <10% 的 ASIN。' },
+        { role: '财务', text: '排查 FBA 尺寸重量误测多扣费（重点核查柱形新包装 FBA 费），有误即开 Case 申诉。' },
+        { role: '库存', text: '清理库龄 >180 天库存，核查 FBA 丢损及退款未退货索赔（盯紧官方申诉时限）。' },
+        { role: '广告', text: '归档长期停跑的垃圾活动，全店按「产品线-类型-匹配-目标」统一命名，复核 SP/SBV/SD 占比。' },
+        { role: '运营', text: '全面审计核心 Listing 标题、五点、A+、249 字节后台词与 Rufus 属性；更新未来 2–3 个月大促日历。' }
+      ]
+    };
+
+    const PLAYBOOKS = [
+      { title: '1. 销量骤降（较上周同日 > 30%）', badge: '最高优先级', tone: 'error', steps: '查 Listing 受限/拆变体 → 查购物车丢失 → 查主力变体断货 → 查广告停投/耗尽 → 拆流量（排名/广告）vs 转化（价格/差评/竞品）。' },
+      { title: '2. 转化率（CVR）突然暴跌', badge: '页面转化', tone: 'warning', steps: '查首页新增 1–3 星差评或星级跌破 4.3/4.0 → 查竞品降价/大额 Coupon → 查己方促销失效 → 查自动/广泛广告流量是否跑偏。' },
+      { title: '3. 广告 ACoS 突然飙升', badge: '广告风控', tone: 'warning', steps: '先拆是 CPC 涨还是 CVR 跌 → 拉近 7–14 天搜索词报告否掉无效词 → 对连续超标投放分步降价 10%–20%，观察 5–7 天。' },
+      { title: '4. FBA 断货预警（可售 < 30 天）', badge: '供应链', tone: 'error', steps: '核对预计断货日 vs 下一批到仓日 → 小批空运补位 + 海运大货 → 适度微涨价并收紧非核心广告控速（保核心大词）→ 避开大促。' },
+      { title: '5. 遭遇恶性跟卖', badge: '品牌保护', tone: 'primary', steps: 'Test Buy 试买取证 → 品牌备案走「举报违规行为」→ 稳定价格库存，核心爆款评估加入透明计划（Transparency）。' },
+      { title: '6. Listing 被抑制 / 下架', badge: '合规修复', tone: 'error', steps: '查后台「需要改进的商品信息」与账户状况 → 补全属性/白底主图/合规文件 → 政策类按「根本原因 → 纠正措施 → 预防措施」申诉。' },
+      { title: '7. 集中差评 / 高退货率（> 10%）', badge: 'VOC 根治', tone: 'warning', steps: '24h 内合规客服解决体验问题 → 违规评论举报 → 提炼痛点改产品/包装/五点（如防误买声明）→ 新品少评配合 Vine。' },
+      { title: '8. 绩效警告 / IP 侵权投诉', badge: '账户红线', tone: 'error', steps: '24 小时内必须响应 → 先下架涉事链接防止扩散 → 联系投诉方撤诉或备齐授权/正规发票 → 撰写结构化 POA 申诉。' }
+    ];
+
+    const WEEK1_TASKS = [
+      { id: 'w1-1', tag: '紧急止血 · 广告', title: '为赛笼自动广告批量添加 16 个否定词组', desc: '堵住猫包/狗笼/推车/单纯吊床/水壶等无效点击（通过 MCP 走确认门禁执行）。' },
+      { id: 'w1-2', tag: '变体策略 · 运营', title: '确定赛笼主推变体，并配置 10%–15% Coupon 破冰', desc: '将 3 组 Launch 广告聚焦到已优化或自然动销最好的变体，拉升首单转化率。' },
+      { id: 'w1-3', tag: '页面排雷 · Listing', title: '清理赛笼后台 Product Description 残留旧文案', desc: '删除残留的旧配件描述，确保标题、五点、详情、后台属性 100% 一致。' },
+      { id: 'w1-4', tag: '退货治理 · VOC', title: '深挖高退货红灯 ASIN 根因', desc: '拉取高退货款差评与退货原因，先修文案/包装痛点再投放广告。' },
+      { id: 'w1-5', tag: '财务基建 · 成本', title: '在 tool4seller 后台补齐各 SKU 头程物流成本', desc: '补全头程后，每日/每周 MCP 核算的净利润与盈亏平衡 ACoS 将 100% 精准。' }
+    ];
+
+    // Theme Toggle
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-btn').textContent = isDark ? '浅色模式' : '深色模式';
+      try { localStorage.setItem('petease_theme', isDark ? 'dark' : 'light'); } catch {}
+    }
+    try {
+      if (localStorage.getItem('petease_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-btn').textContent = '浅色模式';
+      }
+    } catch {}
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    function filterABC(tier, btn) {
+      document.querySelectorAll('.abc-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#abc-tbody tr').forEach(tr => {
+        tr.style.display = (tier === 'ALL' || tr.dataset.tier === tier) ? '' : 'none';
+      });
+    }
+
+    let currentSop = 'daily';
+    function getChecked(key) { try { return JSON.parse(localStorage.getItem('petease_pub_' + key) || '{}'); } catch { return {}; } }
+    function setChecked(key, map) { try { localStorage.setItem('petease_pub_' + key, JSON.stringify(map)); } catch {} }
+
+    function renderSop() {
+      const items = SOP_DATA[currentSop];
+      const state = getChecked('sop_' + currentSop);
+      const container = document.getElementById('sop-list');
+      container.innerHTML = '';
+      let done = 0;
+      items.forEach((item, idx) => {
+        const isChecked = !!state[idx];
+        if (isChecked) done++;
+        const row = document.createElement('label');
+        row.className = 'check-item flex items-start gap-3 p-3.5 rounded-xl surface-bg cursor-pointer hover:opacity-90';
+        row.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} class="mt-0.5 shrink-0" style="accent-color:var(--primary);" />
+          <span class="text-xs sm:text-sm leading-relaxed flex-1">
+            <strong class="px-1.5 py-0.5 text-xs rounded surface-card mr-1.5 font-medium">${item.role}</strong>${item.text}
+          </span>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          state[idx] = e.target.checked;
+          setChecked('sop_' + currentSop, state);
+          renderSop();
+        });
+        container.appendChild(row);
+      });
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      document.getElementById('sop-progress-text').textContent = `${done} / ${items.length} 已完成 (${pct}%)`;
+      document.getElementById('sop-progress-bar').style.width = pct + '%';
+    }
+
+    function switchSop(key, btn) {
+      currentSop = key;
+      document.querySelectorAll('.sop-sub').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSop();
+    }
+
+    function resetCurrentSop() { setChecked('sop_' + currentSop, {}); renderSop(); }
+
+    function loadPreset() {
+      document.getElementById('c-price').value = 139.99;
+      document.getElementById('c-cogs').value = 42.00;
+      document.getElementById('c-fba').value = 21.50;
+      document.getElementById('c-margin').value = 15;
+      document.getElementById('c-cpc').value = 1.10;
+      document.getElementById('c-acos').value = 48;
+      calcPPC();
+    }
+
+    function calcPPC() {
+      const price = parseFloat(document.getElementById('c-price').value) || 0;
+      const cogs = parseFloat(document.getElementById('c-cogs').value) || 0;
+      const fba = parseFloat(document.getElementById('c-fba').value) || 0;
+      const margin = parseFloat(document.getElementById('c-margin').value) || 0;
+      const cpc = parseFloat(document.getElementById('c-cpc').value) || 0;
+      const acos = parseFloat(document.getElementById('c-acos').value) || 0;
+
+      const profit = price - cogs - fba - price * 0.15;
+      const beAcos = price > 0 ? (profit / price) * 100 : 0;
+      const targetAcos = Math.max(5, beAcos - margin);
+      const rawBid = acos > 0 ? cpc * (targetAcos / acos) : cpc;
+      const minBid = cpc * 0.8;
+      const maxBid = cpc * 1.2;
+      const safeBid = Math.min(maxBid, Math.max(minBid, rawBid));
+
+      document.getElementById('r-profit').textContent = '$' + profit.toFixed(2);
+      document.getElementById('r-be-acos').textContent = beAcos.toFixed(1) + '%';
+      document.getElementById('r-target-acos').textContent = targetAcos.toFixed(1) + '%';
+      document.getElementById('r-new-bid').textContent = '$' + safeBid.toFixed(2);
+      document.getElementById('r-raw-bid').textContent = `理论值 $${rawBid.toFixed(2)}（已限幅在 $${minBid.toFixed(2)}–$${maxBid.toFixed(2)}）`;
+    }
+
+    function loadInvPreset(avail, inb, daily, lead, safe, cov) {
+      document.getElementById('i-avail').value = avail;
+      document.getElementById('i-inb').value = inb;
+      document.getElementById('i-daily').value = daily;
+      document.getElementById('i-lead').value = lead;
+      document.getElementById('i-safe').value = safe;
+      document.getElementById('i-cov').value = cov;
+      calcInv();
+    }
+
+    function calcInv() {
+      const avail = parseFloat(document.getElementById('i-avail').value) || 0;
+      const inb = parseFloat(document.getElementById('i-inb').value) || 0;
+      const daily = parseFloat(document.getElementById('i-daily').value) || 0;
+      const lead = parseFloat(document.getElementById('i-lead').value) || 0;
+      const safe = parseFloat(document.getElementById('i-safe').value) || 0;
+      const cov = parseFloat(document.getElementById('i-cov').value) || 0;
+
+      const totalStock = avail + inb;
+      const days = daily > 0 ? totalStock / daily : 999;
+      const rop = Math.ceil(daily * (lead + safe));
+      const qty = Math.max(0, Math.ceil(daily * (lead + safe + cov) - totalStock));
+
+      document.getElementById('ir-days').textContent = days >= 999 ? '∞' : days.toFixed(1) + ' 天';
+      const stEl = document.getElementById('ir-status');
+      if (days < 30) { stEl.textContent = '红警 (<30天) 立即补货'; stEl.style.color = 'var(--error)'; }
+      else if (days < 45) { stEl.textContent = '黄警 (<45天) 准备下单'; stEl.style.color = 'var(--warning)'; }
+      else { stEl.textContent = '绿灯 (库存健康)'; stEl.style.color = 'var(--success)'; }
+      document.getElementById('ir-rop').textContent = rop + ' 件';
+      document.getElementById('ir-qty').textContent = qty + ' 件';
+    }
+
+    function renderPlaybooks() {
+      document.getElementById('playbook-grid').innerHTML = PLAYBOOKS.map(pb => `
+        <div class="surface-card rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">${pb.title}</h3>
+            <span class="px-2 py-0.5 text-xs font-medium rounded surface-bg shrink-0" style="color: var(--${pb.tone});">${pb.badge}</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">${pb.steps}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWeek1() {
+      const state = getChecked('week1');
+      const list = document.getElementById('week1-list');
+      list.innerHTML = '';
+      let done = 0;
+      WEEK1_TASKS.forEach(t => {
+        const isChecked = !!state[t.id];
+        if (isChecked) done++;
+        const el = document.createElement('label');
+        el.className = 'check-item flex items-start gap-3 p-3.5 rounded-xl surface-bg cursor-pointer';
+        el.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} class="mt-1 shrink-0" style="accent-color:var(--primary);" />
+          <span class="flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium rounded surface-card" style="color:var(--primary);">${t.tag}</span>
+              <span class="text-sm font-semibold">${t.title}</span>
+            </div>
+            <div class="text-xs text-muted leading-relaxed">${t.desc}</div>
+          </span>
+        `;
+        el.querySelector('input').addEventListener('change', (e) => {
+          state[t.id] = e.target.checked;
+          setChecked('week1', state);
+          renderWeek1();
+        });
+        list.appendChild(el);
+      });
+      document.getElementById('w1-count').textContent = `${done} / ${WEEK1_TASKS.length} 已完成`;
+    }
+
+    function renderNegatives() {
+      document.getElementById('neg-tags').innerHTML = NEGATIVES.map(n =>
+        `<span class="px-2 py-1 rounded surface-bg">${n}</span>`
+      ).join('');
+    }
+
+    function copyNegatives() { copyText(NEGATIVES.join('\n'), '已复制 16 个否定词组'); }
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg || '已复制：' + text));
+      } else { showToast(msg || '请手动复制：' + text); }
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    renderSop(); renderNegatives(); renderPlaybooks(); renderWeek1(); calcPPC(); calcInv();
+  </script>
+</body>
+</html>
